@@ -1,35 +1,37 @@
-:root {
-  --bg-main: #f4f5f7;            /* Jira light gray canvas */
-  --bg-card: #ffffff;            /* Solid white cards */
-  --bg-card-hover: #ebecf0;
-  --border-color: #dfe1e6;       /* Crisp light border */
-  --border-color-focus: #4c9aff;  /* Jira blue focus accent */
-  --text-main: #172b4d;          /* Jira deep slate text */
-  --text-secondary: #5e6c84;     /* Medium gray text */
-  --text-muted: #8993a4;         /* Soft muted gray */
-  
-  --primary: #0052cc;            /* Jira primary blue */
-  --primary-hover: #0065ff;      /* Hover blue */
-  --primary-glow: rgba(0, 82, 204, 0.15);
-  
-  --success: #36b37e;            /* Jira green */
-  --success-hover: #4cda9b;
-  --success-glow: rgba(54, 179, 126, 0.15);
-  
-  --danger: #ff5630;             /* Jira red/orange */
-  --danger-hover: #ff7452;
-  --danger-glow: rgba(255, 86, 48, 0.15);
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800&display=swap');
 
-  --accent-purple: #6554c0;      /* Jira purple */
+:root {
+  --bg-main: #080a10;            /* Deep graphite black */
+  --bg-card: #111520;            /* Solid dark dashboard panels */
+  --bg-card-hover: #181f30;
+  --border-color: rgba(255, 255, 255, 0.08); /* Clean dark-mode border */
+  --border-color-focus: #38bdf8;  /* Electric sky blue focus ring */
+  --text-main: #f8fafc;          /* High contrast text */
+  --text-secondary: #94a3b8;     /* Soft slate text */
+  --text-muted: #64748b;         /* Muted text */
   
-  --font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  --shadow-sm: 0 1px 1px rgba(9, 30, 66, 0.25), 0 0 1px rgba(9, 30, 66, 0.31);
-  --shadow-md: 0 4px 8px -2px rgba(9, 30, 66, 0.25), 0 0 1px rgba(9, 30, 66, 0.31);
-  --shadow-lg: 0 12px 24px -6px rgba(9, 30, 66, 0.25), 0 0 1px rgba(9, 30, 66, 0.31);
+  --primary: #38bdf8;            /* Sky blue highlight */
+  --primary-hover: #0ea5e9;
+  --primary-glow: rgba(56, 189, 248, 0.12);
   
-  --radius-sm: 3px;              /* Jira sharper inputs/cards */
-  --radius-md: 4px;
-  --radius-lg: 4px;
+  --success: #34d399;            /* Emerald green */
+  --success-hover: #10b981;
+  --success-glow: rgba(52, 211, 153, 0.12);
+  
+  --danger: #f87171;             /* Red indicator */
+  --danger-hover: #ef4444;
+  --danger-glow: rgba(248, 113, 113, 0.12);
+
+  --accent-purple: #c084fc;      /* Purple highlights */
+  
+  --font-family: 'Outfit', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4), 0 2px 4px -1px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 12px 20px -6px rgba(0, 0, 0, 0.5), 0 0 1px rgba(255, 255, 255, 0.08);
+  
+  --radius-sm: 4px;              
+  --radius-md: 6px;
+  --radius-lg: 8px;
   --radius-full: 9999px;
 }
 
@@ -38,7 +40,7 @@
   margin: 0;
   padding: 0;
   scrollbar-width: thin;
-  scrollbar-color: rgba(9, 30, 66, 0.15) transparent;
+  scrollbar-color: rgba(255, 255, 255, 0.1) transparent;
 }
 
 /* Custom scrollbars */
@@ -50,11 +52,11 @@
   background: transparent;
 }
 *::-webkit-scrollbar-thumb {
-  background-color: rgba(9, 30, 66, 0.15);
+  background-color: rgba(255, 255, 255, 0.08);
   border-radius: var(--radius-full);
 }
 *::-webkit-scrollbar-thumb:hover {
-  background-color: rgba(9, 30, 66, 0.3);
+  background-color: rgba(255, 255, 255, 0.2);
 }
 
 body {
@@ -93,14 +95,14 @@ button, input, textarea, select {
   }
 }
 
-/* Header Navbar (Jira Style Navy) */
+/* Header Navbar */
 .navbar {
-  background-color: #0747a6;
+  background-color: #0c0e15;
+  border-bottom: 1px solid var(--border-color);
   position: sticky;
   top: 0;
   z-index: 100;
   padding: 0.625rem 0;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
 }
 
 .navbar-container {
@@ -113,14 +115,15 @@ button, input, textarea, select {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  font-weight: 800;
+  font-weight: 700;
   font-size: 1.25rem;
   color: #ffffff;
   letter-spacing: -0.015em;
+  font-family: 'Outfit', sans-serif;
 }
 
 .logo-icon {
-  color: #ffffff;
+  color: var(--primary);
 }
 
 .nav-links {
@@ -140,28 +143,30 @@ button, input, textarea, select {
   font-size: 0.875rem;
   font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.15s, border-color 0.15s;
+  transition: all 0.15s ease;
   border: 1px solid transparent;
   outline: none;
 }
 
 .btn-primary {
   background-color: var(--primary);
-  color: #ffffff;
+  color: #080a10;
 }
 .btn-primary:hover {
   background-color: var(--primary-hover);
+  transform: translateY(-1px);
 }
 .btn-primary:active {
-  background-color: #0043a4;
+  transform: translateY(0);
 }
 
 .btn-success {
   background-color: var(--success);
-  color: #ffffff;
+  color: #080a10;
 }
 .btn-success:hover {
   background-color: var(--success-hover);
+  transform: translateY(-1px);
 }
 
 .btn-danger {
@@ -170,25 +175,27 @@ button, input, textarea, select {
 }
 .btn-danger:hover {
   background-color: var(--danger-hover);
+  transform: translateY(-1px);
 }
 
 .btn-secondary {
-  background-color: #f4f5f7;
+  background-color: #111520;
   border: 1px solid var(--border-color);
   color: var(--text-main);
 }
 .btn-secondary:hover {
-  background-color: #ebecf0;
+  background-color: #181f30;
+  border-color: rgba(255, 255, 255, 0.15);
 }
 
-/* Navbar special secondary button overrides */
+/* Navbar buttons override */
 .navbar .btn-secondary {
-  background-color: rgba(255, 255, 255, 0.15);
+  background-color: rgba(255, 255, 255, 0.06);
   border-color: transparent;
   color: #ffffff;
 }
 .navbar .btn-secondary:hover {
-  background-color: rgba(255, 255, 255, 0.25);
+  background-color: rgba(255, 255, 255, 0.12);
 }
 
 .btn-icon {
@@ -204,17 +211,17 @@ button, input, textarea, select {
   justify-content: center;
 }
 .btn-icon:hover {
-  background-color: rgba(9, 30, 66, 0.08);
+  background-color: rgba(255, 255, 255, 0.05);
   color: var(--text-main);
 }
 
-/* Glass Card -> Replaced with solid Jira panel */
+/* JIRA Solid Panel */
 .glass-card {
   background: var(--bg-card);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-lg);
   padding: 1.25rem;
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--shadow-md);
   transition: border-color 0.2s, box-shadow 0.2s;
 }
 
@@ -235,8 +242,8 @@ button, input, textarea, select {
 .form-input, .form-select, .form-textarea {
   width: 100%;
   padding: 0.5rem 0.75rem;
-  background-color: #fafbfc;
-  border: 2px solid #dfe1e6;
+  background-color: #0c0e15;
+  border: 2px solid var(--border-color);
   border-radius: var(--radius-sm);
   color: var(--text-main);
   font-size: 0.875rem;
@@ -245,7 +252,7 @@ button, input, textarea, select {
 }
 .form-input:focus, .form-select:focus, .form-textarea:focus {
   border-color: var(--primary);
-  background-color: #ffffff;
+  background-color: #111520;
 }
 
 .form-textarea {
@@ -253,14 +260,15 @@ button, input, textarea, select {
   min-height: 80px;
 }
 
-/* Modals (Jira Standard overlays) */
+/* Modals */
 .modal-overlay {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   bottom: 0;
-  background-color: rgba(9, 30, 66, 0.54);
+  background-color: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(4px);
   z-index: 1000;
   display: flex;
   justify-content: center;
@@ -269,7 +277,7 @@ button, input, textarea, select {
 }
 
 .modal-content {
-  background-color: #ffffff;
+  background-color: #0c0e15;
   border: 1px solid var(--border-color);
   border-radius: var(--radius-lg);
   max-width: 520px;
@@ -292,6 +300,7 @@ button, input, textarea, select {
   font-size: 1.125rem;
   font-weight: 700;
   color: var(--text-main);
+  font-family: 'Outfit', sans-serif;
 }
 
 .modal-close {
@@ -337,22 +346,22 @@ button, input, textarea, select {
 }
 
 .badge-public {
-  background-color: rgba(54, 179, 126, 0.15);
-  color: #1b8053;
-  border: 1px solid rgba(54, 179, 126, 0.25);
+  background-color: rgba(52, 211, 153, 0.1);
+  color: var(--success);
+  border: 1px solid rgba(52, 211, 153, 0.2);
 }
 
 .badge-private {
-  background-color: rgba(ff, 86, 48, 0.12);
-  color: #c92f10;
-  border: 1px solid rgba(ff, 86, 48, 0.22);
+  background-color: rgba(248, 113, 113, 0.1);
+  color: var(--danger);
+  border: 1px solid rgba(248, 113, 113, 0.2);
 }
 
 .avatar-circle {
   width: 1.75rem;
   height: 1.75rem;
   border-radius: var(--radius-full);
-  background-color: #0052cc;
+  background-color: #0284c7;
   color: #ffffff;
   display: inline-flex;
   align-items: center;
@@ -374,12 +383,12 @@ button, input, textarea, select {
 }
 
 .toast {
-  background-color: #172b4d;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background-color: #111520;
+  border: 1px solid var(--border-color);
   padding: 0.875rem 1.25rem;
   border-radius: var(--radius-sm);
   box-shadow: var(--shadow-md);
-  color: #ffffff;
+  color: var(--text-main);
   display: flex;
   align-items: center;
   gap: 0.625rem;

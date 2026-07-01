@@ -2,7 +2,7 @@
   padding: 1.25rem 0;
   display: flex;
   flex-direction: column;
-  height: calc(100vh - 55px); /* Header height adjustment */
+  height: calc(100vh - 55px);
   overflow: hidden;
 }
 
@@ -24,21 +24,21 @@
 }
 
 .boardTitleInput {
-  background: transparent;
-  border: 2px solid transparent;
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: var(--text-main);
-  padding: 0.15rem 0.35rem;
-  border-radius: var(--radius-sm);
-  outline: none;
-  width: 320px;
-  letter-spacing: -0.015em;
-  transition: border-color 0.15s, background-color 0.15s;
+  background: transparent !important;
+  border: 2px solid transparent !important;
+  font-size: 1.5rem !important;
+  font-weight: 700 !important;
+  color: var(--text-main) !important;
+  padding: 0.15rem 0.35rem !important;
+  border-radius: var(--radius-sm) !important;
+  outline: none !important;
+  width: 320px !important;
+  letter-spacing: -0.015em !important;
+  font-family: 'Outfit', sans-serif !important;
 }
 .boardTitleInput:focus {
-  background-color: #ffffff;
-  border-color: var(--primary);
+  background-color: #111520 !important;
+  border-color: var(--primary) !important;
 }
 
 .boardActions {
@@ -74,19 +74,15 @@
 }
 
 .addMemberSelect {
-  padding: 0.35rem 0.6rem;
-  border-radius: var(--radius-sm);
-  border: 2px solid var(--border-color);
-  background-color: #fafbfc;
-  font-size: 0.8125rem;
-  color: var(--text-main);
-  outline: none;
-  cursor: pointer;
-  max-width: 130px;
-  transition: border-color 0.15s;
-}
-.addMemberSelect:focus {
-  border-color: var(--primary);
+  padding: 0.35rem 0.6rem !important;
+  border-radius: var(--radius-sm) !important;
+  border: 1px solid #dfe1e6 !important;
+  background-color: #ffffff !important;
+  font-size: 0.8125rem !important;
+  color: #172b4d !important;
+  outline: none !important;
+  cursor: pointer !important;
+  max-width: 130px !important;
 }
 
 /* Horizontal Lists Layout */
@@ -98,10 +94,9 @@
   align-items: flex-start;
   flex: 1;
   padding-bottom: 0.75rem;
-  -webkit-overflow-scrolling: touch; /* smooth momentum scroll on iOS */
+  -webkit-overflow-scrolling: touch;
 }
 
-/* On mobile, stack lists and allow scrolling */
 @media (max-width: 768px) {
   .listsContainer {
     gap: 1rem;
@@ -115,10 +110,11 @@
   max-height: 100%;
   display: flex;
   flex-direction: column;
-  background-color: #ebecf0; /* Jira standard column color */
-  border-radius: 4px;
-  padding: 0.75rem;
-  box-shadow: none;
+  background-color: #ebecf0 !important; /* Jira standard light gray column background */
+  border: 1px solid #dfe1e6 !important;
+  border-radius: 4px !important;
+  padding: 0.75rem !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05) !important;
 }
 
 .listHeader {
@@ -130,20 +126,20 @@
 }
 
 .listNameInput {
-  background: transparent;
-  border: 2px solid transparent;
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: var(--text-main);
-  padding: 0.15rem 0.25rem;
-  border-radius: var(--radius-sm);
-  outline: none;
-  width: 100%;
-  transition: border-color 0.15s, background-color 0.15s;
+  background: transparent !important;
+  border: 2px solid transparent !important;
+  font-size: 0.875rem !important;
+  font-weight: 600 !important;
+  color: #172b4d !important; /* Crisp dark JIRA list title text */
+  padding: 0.15rem 0.25rem !important;
+  border-radius: var(--radius-sm) !important;
+  outline: none !important;
+  width: 100% !important;
+  font-family: 'Outfit', sans-serif !important;
 }
 .listNameInput:focus {
-  background-color: #ffffff;
-  border-color: var(--primary);
+  background-color: #ffffff !important;
+  border-color: var(--primary) !important;
 }
 
 .cardsContainer {
@@ -156,35 +152,33 @@
   margin-bottom: 0.5rem;
 }
 
-/* Cards (Jira style solid white card with border & shadow) */
+/* Cards (Solid white with dark text) */
 .cardItem {
-  background: #ffffff;
-  border: 1px solid var(--border-color);
-  border-radius: 3px;
-  padding: 0.75rem;
-  cursor: pointer;
-  box-shadow: 0 1px 2px rgba(9, 30, 66, 0.08);
-  transition: background-color 0.15s, border-color 0.15s, box-shadow 0.15s;
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
+  background: #ffffff !important; /* Solid white card background */
+  border: 1px solid #dfe1e6 !important;
+  border-radius: 3px !important;
+  padding: 0.75rem !important;
+  cursor: pointer !important;
+  box-shadow: 0 1px 2px rgba(9, 30, 66, 0.08) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0.35rem !important;
 }
 .cardItem:hover {
-  background: #f4f5f7;
-  border-color: #b3bac5;
-  box-shadow: 0 2px 4px rgba(9, 30, 66, 0.12);
+  background: #f4f5f7 !important;
+  border-color: #b3bac5 !important;
 }
 
 .cardName {
-  font-size: 0.8125rem;
-  font-weight: 500;
-  color: var(--text-main);
-  line-height: 1.35;
+  font-size: 0.8125rem !important;
+  font-weight: 600 !important;
+  color: #172b4d !important; /* Dark text for board card name */
+  line-height: 1.35 !important;
 }
 
 .cardDescSnippet {
-  font-size: 0.75rem;
-  color: var(--text-secondary);
+  font-size: 0.75rem !important;
+  color: #5e6c84 !important; /* Slate gray text for descriptions */
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
@@ -204,9 +198,9 @@
 }
 
 .unassignedText {
-  font-size: 0.75rem;
-  color: var(--text-muted);
-  font-style: italic;
+  font-size: 0.75rem !important;
+  color: #8993a4 !important;
+  font-style: italic !important;
 }
 
 .cardActions {
@@ -223,44 +217,43 @@
 }
 
 .addCardInput {
-  background-color: #fafbfc;
-  border: 2px solid var(--border-color);
-  border-radius: var(--radius-sm);
-  padding: 0.4rem 0.6rem;
-  font-size: 0.8125rem;
-  color: var(--text-main);
-  outline: none;
-  width: 100%;
-  transition: border-color 0.15s, background-color 0.15s;
+  background-color: #ffffff !important;
+  border: 1px solid #dfe1e6 !important;
+  border-radius: var(--radius-sm) !important;
+  padding: 0.4rem 0.6rem !important;
+  font-size: 0.8125rem !important;
+  color: #172b4d !important; /* Dark text */
+  outline: none !important;
+  width: 100% !important;
 }
 .addCardInput:focus {
-  background-color: #ffffff;
-  border-color: var(--primary);
+  border-color: var(--primary) !important;
 }
 
 .addListCard {
   width: 280px;
   min-width: 280px;
-  background-color: #ebecf0;
-  border-radius: 4px;
-  padding: 0.75rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
+  background-color: #ebecf0 !important;
+  border: 1px solid #dfe1e6 !important;
+  border-radius: 4px !important;
+  padding: 0.75rem !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0.5rem !important;
 }
 
 .addListInput {
-  background-color: #ffffff;
-  border: 2px solid var(--border-color);
-  border-radius: var(--radius-sm);
-  padding: 0.4rem 0.6rem;
-  font-size: 0.875rem;
-  color: var(--text-main);
-  outline: none;
-  transition: border-color 0.15s;
+  background-color: #ffffff !important;
+  border: 1px solid #dfe1e6 !important;
+  border-radius: var(--radius-sm) !important;
+  padding: 0.4rem 0.6rem !important;
+  font-size: 0.875rem !important;
+  color: #172b4d !important; /* Dark text */
+  outline: none !important;
+  font-family: 'Outfit', sans-serif !important;
 }
 .addListInput:focus {
-  border-color: var(--primary);
+  border-color: var(--primary) !important;
 }
 
 /* Drag drop helper indicators */

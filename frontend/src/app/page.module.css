@@ -62,12 +62,12 @@
   justify-content: space-between;
   height: 140px;
   cursor: pointer;
-  background-color: #ffffff;
+  background-color: var(--bg-card);
 }
 .boardCard:hover {
   transform: translateY(-2px);
   border-color: var(--primary);
-  box-shadow: 0 4px 12px rgba(9, 30, 66, 0.12);
+  box-shadow: 0 4px 16px var(--primary-glow);
 }
 
 .boardHeader {
@@ -132,13 +132,13 @@
   align-items: center;
   gap: 0.625rem;
   padding: 0.625rem;
-  background-color: #ffffff;
+  background-color: var(--bg-card);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-md);
   transition: background-color 0.15s;
 }
 .userCard:hover {
-  background-color: var(--bg-main);
+  background-color: var(--bg-card-hover);
 }
 
 .userInfo {
@@ -175,7 +175,7 @@
   border-radius: var(--radius-lg);
   color: var(--text-secondary);
   gap: 0.5rem;
-  background-color: #ffffff;
+  background-color: var(--bg-card);
 }
 
 .emptyIcon {
