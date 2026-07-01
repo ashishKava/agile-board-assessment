@@ -1,0 +1,278 @@
+.boardWrapper {
+  padding: 1.25rem 0;
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 55px); /* Header height adjustment */
+  overflow: hidden;
+}
+
+.boardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: 1.25rem;
+}
+
+.boardTitleArea {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.boardTitleInput {
+  background: transparent;
+  border: 2px solid transparent;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-main);
+  padding: 0.15rem 0.35rem;
+  border-radius: var(--radius-sm);
+  outline: none;
+  width: 320px;
+  letter-spacing: -0.015em;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+.boardTitleInput:focus {
+  background-color: #ffffff;
+  border-color: var(--primary);
+}
+
+.boardActions {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.membersSection {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.memberAvatars {
+  display: flex;
+  align-items: center;
+}
+
+.memberAvatars > * {
+  margin-right: -6px;
+}
+.memberAvatars > *:hover {
+  transform: translateY(-1px);
+  z-index: 10;
+}
+
+.addMemberSelector {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.addMemberSelect {
+  padding: 0.35rem 0.6rem;
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--border-color);
+  background-color: #fafbfc;
+  font-size: 0.8125rem;
+  color: var(--text-main);
+  outline: none;
+  cursor: pointer;
+  max-width: 130px;
+  transition: border-color 0.15s;
+}
+.addMemberSelect:focus {
+  border-color: var(--primary);
+}
+
+/* Horizontal Lists Layout */
+.listsContainer {
+  display: flex;
+  gap: 0.75rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+  align-items: flex-start;
+  flex: 1;
+  padding-bottom: 0.75rem;
+  -webkit-overflow-scrolling: touch; /* smooth momentum scroll on iOS */
+}
+
+/* On mobile, stack lists and allow scrolling */
+@media (max-width: 768px) {
+  .listsContainer {
+    gap: 1rem;
+    padding-bottom: 1rem;
+  }
+}
+
+.listWrapper {
+  width: 280px;
+  min-width: 280px;
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  background-color: #ebecf0; /* Jira standard column color */
+  border-radius: 4px;
+  padding: 0.75rem;
+  box-shadow: none;
+}
+
+.listHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+  gap: 0.25rem;
+}
+
+.listNameInput {
+  background: transparent;
+  border: 2px solid transparent;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-main);
+  padding: 0.15rem 0.25rem;
+  border-radius: var(--radius-sm);
+  outline: none;
+  width: 100%;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+.listNameInput:focus {
+  background-color: #ffffff;
+  border-color: var(--primary);
+}
+
+.cardsContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  overflow-y: auto;
+  flex: 1;
+  padding: 0.05rem;
+  margin-bottom: 0.5rem;
+}
+
+/* Cards (Jira style solid white card with border & shadow) */
+.cardItem {
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  border-radius: 3px;
+  padding: 0.75rem;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(9, 30, 66, 0.08);
+  transition: background-color 0.15s, border-color 0.15s, box-shadow 0.15s;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.cardItem:hover {
+  background: #f4f5f7;
+  border-color: #b3bac5;
+  box-shadow: 0 2px 4px rgba(9, 30, 66, 0.12);
+}
+
+.cardName {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--text-main);
+  line-height: 1.35;
+}
+
+.cardDescSnippet {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.cardFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0.15rem;
+}
+
+.cardAssignee {
+  display: inline-flex;
+  align-items: center;
+}
+
+.unassignedText {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.cardActions {
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+}
+
+/* Creator elements */
+.addCardForm {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.addCardInput {
+  background-color: #fafbfc;
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 0.4rem 0.6rem;
+  font-size: 0.8125rem;
+  color: var(--text-main);
+  outline: none;
+  width: 100%;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+.addCardInput:focus {
+  background-color: #ffffff;
+  border-color: var(--primary);
+}
+
+.addListCard {
+  width: 280px;
+  min-width: 280px;
+  background-color: #ebecf0;
+  border-radius: 4px;
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.addListInput {
+  background-color: #ffffff;
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 0.4rem 0.6rem;
+  font-size: 0.875rem;
+  color: var(--text-main);
+  outline: none;
+  transition: border-color 0.15s;
+}
+.addListInput:focus {
+  border-color: var(--primary);
+}
+
+/* Drag drop helper indicators */
+.cardDragging {
+  opacity: 0.4;
+  border-style: dashed;
+}
+
+.listMovingBtn {
+  opacity: 0.5;
+  transition: opacity 0.15s;
+}
+.listWrapper:hover .listMovingBtn {
+  opacity: 1;
+}

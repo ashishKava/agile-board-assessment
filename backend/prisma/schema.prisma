@@ -1,0 +1,52 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model User {
+  id        String   @id @default(uuid())
+  name      String
+  email     String   @unique
+  boards    Board[]  @relation("BoardMembers")
+  cards     Card[]
+  createdAt DateTime @default(now())
+}
+
+model Board {
+  id        String      @id @default(uuid())
+  name      String
+  privacy   String      @default("PUBLIC") // "PUBLIC" or "PRIVATE"
+  url       String      // URL based on ID (e.g. /boards/id)
+  users     User[]      @relation("BoardMembers")
+  lists     BoardList[]
+  createdAt DateTime    @default(now())
+}
+
+model BoardList {
+  id        String   @id @default(uuid())
+  name      String
+  boardId   String
+  board     Board    @relation(fields: [boardId], references: [id], onDelete: Cascade)
+  cards     Card[]
+  position  Int      @default(0) // For list ordering
+  createdAt DateTime @default(now())
+}
+
+model Card {
+  id             String    @id @default(uuid())
+  name           String
+  description    String
+  listId         String
+  list           BoardList @relation(fields: [listId], references: [id], onDelete: Cascade)
+  assignedUserId String?
+  assignedUser   User?     @relation(fields: [assignedUserId], references: [id], onDelete: SetNull)
+  position       Int       @default(0) // For card ordering inside the list
+  createdAt      DateTime  @default(now())
+}
